@@ -1,0 +1,124 @@
+/* --- STYLE GÉNÉRAL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Dégradé violet très clair en fond pour rappeler tes images */
+    background: linear-gradient(135deg, #f3f0ff 0%, #e8e2ff 100%);
+    color: #333;
+    min-height: 100vh;
+}
+
+/* --- BARRE DE NAVIGATION --- */
+nav {
+    background-color: white;
+    padding: 20px 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 40px;
+    border-radius: 0 0 20px 20px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap; /* Pour que ça s'adapte aux petits écrans */
+}
+
+nav a {
+    text-decoration: none;
+    color: #6a4c93; /* Violet foncé */
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 10px 15px;
+    border-radius: 10px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+nav a:hover {
+    background-color: #e8e2ff;
+    color: #4a2c7a;
+}
+
+/* --- TITRES --- */
+.titre-page, .titre {
+    text-align: center;
+    color: #4a2c7a; /* Violet très foncé */
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    padding: 0 20px;
+}
+
+/* --- CONTENEUR PRINCIPAL --- */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 60px 20px;
+}
+
+/* --- PAGE 1 : MÉTIERS EN VOIE DE DISPARITION (Grande image) --- */
+.galerie-grande {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.galerie-grande img {
+    width: 95%; /* L'image prend 95% de la largeur de la page */
+    max-width: 1100px; /* Limite maximum pour ne pas être flou */
+    height: auto;
+    border-radius: 20px; /* Bords arrondis */
+    box-shadow: 0 10px 30px rgba(106, 76, 147, 0.2); /* Ombre violette */
+    margin-bottom: 30px;
+    transition: transform 0.3s ease;
+}
+
+.galerie-grande img:hover {
+    transform: scale(1.02); /* Petit effet de zoom au survol */
+}
+
+/* --- PAGES 2 & 3 : GRILLE ET FLEXBOX (Deux images côte à côte) --- */
+.galerie-stat {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* Grille automatique */
+    gap: 30px; /* Espace entre les images */
+    justify-items: center;
+    width: 100%;
+}
+
+.galerie-stat img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px; /* Bords arrondis */
+    box-shadow: 0 8px 20px rgba(106, 76, 147, 0.15); /* Ombre douce */
+    background-color: white; /* Fond blanc au cas où l'image a des bords transparents */
+    padding: 10px; /* Petit espace blanc autour de l'image */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.galerie-stat img:hover {
+    transform: translateY(-5px); /* L'image monte légèrement au survol */
+    box-shadow: 0 12px 25px rgba(106, 76, 147, 0.3);
+}
+
+/* --- RESPONSIVE (Pour les téléphones) --- */
+@media (max-width: 768px) {
+    .titre-page, .titre {
+        font-size: 1.6rem;
+    }
+    
+    nav ul {
+        gap: 15px;
+    }
+    
+    .galerie-stat {
+        grid-template-columns: 1fr; /* Une seule colonne sur mobile */
+    }
+}

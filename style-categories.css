@@ -1,0 +1,910 @@
+/* =====================================================
+   STYLE COMMUN AUX TROIS PAGES
+   disparition.html, transformation.html, emergents.html
+   Palette et ambiance identiques à index.css
+   Sommaire :
+     1. Variables et base
+     2. Header
+     3. Menu de navigation
+     4. Contenu principal (main, sections, cartes)
+     5. Listes : cartes, lignes, tuiles, définitions
+     6. Compétences, citation, tableau
+     7. Vidéo
+     8. Footer
+     9. Animations et accessibilité
+    10. Responsive
+===================================================== */
+
+
+/* =====================================================
+   1. VARIABLES ET BASE
+===================================================== */
+
+:root {
+    /* Palette (mêmes valeurs que index.css) */
+    --ink: #161a45;
+    --soft: #4c5280;
+    --p: #5b63e6;
+    --p2: #9fb0ff;
+    --deep: #10143d;
+    --acc: #8f7cf2;
+
+    /* Teintes complémentaires */
+    --lavande: #f0edff;
+    --lavande-bord: #d4ccff;
+    --ligne: #e3e7ff;
+    --verre: rgba(255, 255, 255, 0.74);
+
+    /* Effets */
+    --e: cubic-bezier(.22, .8, .24, 1);
+    --shadow: 0 24px 50px -22px rgba(50, 60, 190, 0.45);
+    --shadow-doux: 0 14px 30px -18px rgba(50, 60, 190, 0.35);
+
+    /* Mise en page */
+    --largeur: 1120px;
+    --espace: 24px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;   /* le menu flottant ne masque plus les titres */
+}
+
+/* Le body est une colonne flex : le footer reste toujours en bas de page */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font: 400 1.02rem/1.75 "Plus Jakarta Sans", system-ui, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #a8b6f0 0, #d6ddfa 460px, #eef1fc 1000px) fixed;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1,
+h2,
+h3 {
+    font-family: Outfit, system-ui, sans-serif;
+    letter-spacing: -0.015em;
+}
+
+a {
+    color: var(--p);
+    text-underline-offset: 4px;
+    transition: color 0.25s;
+}
+
+a:hover {
+    color: var(--acc);
+}
+
+b,
+strong {
+    color: var(--deep);
+}
+
+u {
+    text-decoration: none;
+}
+
+
+/* =====================================================
+   2. HEADER
+===================================================== */
+
+header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin: 14px;
+    padding: clamp(2.2rem, 6vw, 4.5rem) clamp(1.2rem, 4vw, 3rem);
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(135deg, #6a7be6 0%, #98a8f5 55%, #c6cffb 100%);
+    border-radius: 44px;
+    box-shadow: 0 40px 80px -40px rgba(60, 70, 200, 0.7);
+}
+
+/* Halos clairs en arrière-plan */
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(520px 240px at 10% 0%, rgba(255, 255, 255, 0.35), transparent 70%),
+        radial-gradient(480px 260px at 95% 100%, rgba(143, 124, 242, 0.45), transparent 70%);
+}
+
+/* Titre puis texte apparaissent l'un après l'autre */
+header > * {
+    animation: apparition 0.8s var(--e) both;
+}
+
+header > p {
+    animation-delay: 0.15s;
+}
+
+header h1 {
+    color: #fff;
+    font-size: clamp(2rem, 4.6vw, 3.7rem);
+    font-weight: 800;
+    line-height: 1.12;
+    text-shadow: 0 2px 18px rgba(16, 20, 61, 0.25);
+}
+
+header p {
+    max-width: 52ch;
+    color: #f1f3ff;
+    font-size: 1.15rem;
+}
+
+/* Image éventuelle : placée en fond, floue et discrète */
+header > img {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.28;
+    filter: blur(4px);
+    transform: scale(1.05);
+    animation: none;
+}
+
+
+/* =====================================================
+   3. MENU DE NAVIGATION
+===================================================== */
+
+/* Pilule sombre flottante, effet verre dépoli */
+nav {
+    position: sticky;
+    top: 12px;
+    z-index: 50;
+    align-self: center;
+    max-width: calc(100% - 24px);
+    margin-top: 1.2rem;
+    padding: 0.4rem;
+    background: rgba(16, 20, 61, 0.85);
+    border-radius: 999px;
+    box-shadow: 0 20px 40px -18px rgba(16, 20, 61, 0.7);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2rem;
+    list-style: none;
+}
+
+nav a {
+    display: block;
+    padding: 0.55rem 1.1rem;
+    color: #dfe4ff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 999px;
+    transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+
+nav a:hover {
+    color: var(--deep);
+    background: #fff;
+    transform: translateY(-2px);
+}
+
+/* Page courante */
+nav a[aria-current="page"] {
+    color: #fff;
+    background: linear-gradient(135deg, var(--p), var(--acc));
+}
+
+
+/* =====================================================
+   4. CONTENU PRINCIPAL
+===================================================== */
+
+/* main : colonne flex, l'espacement entre blocs est géré par "gap" */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    width: min(var(--largeur), 100% - 2rem);
+    margin-inline: auto;
+    padding-block: 2.5rem 4rem;
+}
+
+/* Une section empile ses blocs par défaut */
+main section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace);
+}
+
+/* Section en grille : les cartes se placent automatiquement en colonnes */
+main section.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+}
+
+main section.grille > h2 {
+    grid-column: 1 / -1;
+}
+
+main h2 {
+    color: var(--deep);
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Petite barre dégradée sous chaque titre de section */
+main h2::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-top: 10px;
+    background: linear-gradient(90deg, var(--p), var(--acc));
+    border-radius: 4px;
+}
+
+main h3 {
+    color: var(--deep);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Cartes en verre dépoli : article et bloc */
+article,
+.bloc {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: clamp(1.4rem, 3vw, 2.4rem);
+    background: var(--verre);
+    border: 1px solid #fff;
+    border-radius: 32px;
+    box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    transition: transform 0.45s var(--e), box-shadow 0.45s;
+}
+
+article:hover {
+    transform: translateY(-6px);
+}
+
+article.infos {
+    border-top: 4px solid var(--p);
+}
+
+.contenu {
+    gap: var(--espace);
+}
+
+
+/* =====================================================
+   5. LISTES : CARTES, LIGNES, TUILES, DÉFINITIONS
+===================================================== */
+
+main ul,
+main ol {
+    padding-left: 22px;
+}
+
+main li + li {
+    margin-top: 10px;
+}
+
+main li::marker {
+    color: var(--p);
+    font-weight: bold;
+}
+
+/* --- Cartes : grille de blocs avec image et texte --- */
+.cartes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: var(--espace);
+    padding: 0;
+    list-style: none;
+}
+
+.cartes--larges {
+    grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+}
+
+.cartes > li {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 0;
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid #fff;
+    border-top: 5px solid var(--p);
+    border-radius: 28px;
+    box-shadow: var(--shadow-doux);
+    transition: transform 0.45s var(--e), box-shadow 0.45s;
+}
+
+.cartes > li:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow);
+}
+
+.cartes img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 18px;
+    transition: filter 0.5s ease, transform 0.5s var(--e);
+}
+
+/* Images discrètes (grisées) qui prennent leurs couleurs au survol de la carte */
+@media (hover: hover) {
+    .cartes img {
+        filter: grayscale(0.85) contrast(1.05);
+    }
+
+    .cartes li:hover img {
+        filter: none;
+        transform: scale(1.03);
+    }
+}
+
+/* Titre de carte : soulignement qui se dessine au survol */
+.cartes > li > h3 {
+    width: fit-content;
+    padding-bottom: 2px;
+    background: linear-gradient(90deg, var(--p), var(--acc)) no-repeat 0 100% / 0 2px;
+    transition: background-size 0.4s var(--e);
+}
+
+.cartes > li:hover > h3 {
+    background-size: 100% 2px;
+}
+
+.cartes > li > ul {
+    margin-top: 0;
+}
+
+/* Liste numérotée (<ol class="cartes">) : pastille avec compteur CSS */
+ol.cartes {
+    counter-reset: carte;
+}
+
+ol.cartes > li {
+    counter-increment: carte;
+}
+
+ol.cartes h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+ol.cartes h3::before {
+    content: counter(carte, decimal-leading-zero);
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    color: #fff;
+    font-size: 0.9rem;
+    background: linear-gradient(135deg, var(--p), var(--acc));
+    border-radius: 50%;
+}
+
+/* --- Lignes : image à gauche, titre et texte à droite --- */
+.cartes--lignes {
+    --col-image: minmax(220px, 38%);
+    grid-template-columns: 1fr;
+}
+
+.cartes--lignes > li {
+    display: grid;
+    grid-template-columns: var(--col-image) 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 12px 32px;
+    align-items: start;
+}
+
+.cartes--lignes > li > img {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    aspect-ratio: 4 / 3;
+}
+
+.cartes--lignes > li > h3,
+.cartes--lignes > li > ul {
+    grid-column: 2;
+}
+
+.cartes--lignes > li > h3 {
+    grid-row: 1;
+    align-self: end;
+    font-size: 1.3rem;
+}
+
+.cartes--lignes > li > ul {
+    grid-row: 2;
+}
+
+/* Carte sans image directe (Services et culture) : titre en haut, lignes dessous */
+.cartes--lignes > li:not(:has(> img)) > h3,
+.cartes--lignes > li:not(:has(> img)) > ul {
+    grid-column: 1 / -1;
+}
+
+/* Sous-lignes : petites images (la liste est reconnue même sans classe) */
+:is(.sous-lignes, .cartes--lignes > li > ul:has(> li > img)) {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 0;
+    list-style: none;
+}
+
+:is(.sous-lignes, .cartes--lignes > li > ul:has(> li > img)) > li {
+    display: grid;
+    grid-template-columns: minmax(150px, 260px) 1fr;
+    gap: 6px 28px;
+    align-items: center;
+    margin-top: 0;
+}
+
+:is(.sous-lignes, .cartes--lignes > li > ul:has(> li > img)) > li > img {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 4 / 3;
+}
+
+:is(.sous-lignes, .cartes--lignes > li > ul:has(> li > img)) > li > :not(img) {
+    grid-column: 2;
+}
+
+/* Variante : images posées directement dans la liste (<ul><img><li>…</li><img><li>…</li></ul>).
+   Chaque image se place à gauche et la puce qui la suit à droite. */
+.cartes--lignes > li > ul:has(> img) {
+    display: grid;
+    grid-template-columns: minmax(150px, 260px) 1fr;
+    gap: 20px 28px;
+    align-items: center;
+    padding: 0;
+    list-style: none;
+}
+
+.cartes--lignes > li > ul > img {
+    grid-column: 1;
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 4 / 3;
+}
+
+.cartes--lignes > li > ul:has(> img) > li {
+    grid-column: 2;
+    margin-top: 0;
+}
+
+/* Petit titre de rubrique à l'intérieur d'une carte */
+.sous-titre {
+    margin-top: 6px;
+    color: var(--p);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* --- Tuiles : petits blocs colorés --- */
+.tuiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    gap: 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.tuiles > li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 0;
+    padding: 22px;
+    background: var(--lavande);
+    border: 2px solid var(--lavande-bord);
+    border-radius: 24px;
+    transition: transform 0.45s var(--e), box-shadow 0.45s;
+}
+
+.tuiles > li:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-doux);
+}
+
+/* --- Définitions : terme à gauche, explication à droite --- */
+dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 12px 24px;
+}
+
+dt {
+    color: var(--p);
+}
+
+dd {
+    margin: 0;
+    color: var(--soft);
+}
+
+
+/* =====================================================
+   6. COMPÉTENCES, CITATION, TABLEAU
+===================================================== */
+
+/* Bloc compétences : titre et intro en pleine largeur, liste et image côte à côte */
+.bloc.competences {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 20px 32px;
+}
+
+.bloc.competences > h2,
+.bloc.competences > p {
+    grid-column: 1 / -1;
+}
+
+.bloc.competences img {
+    align-self: start;
+    width: 100%;
+    border-radius: 24px;
+}
+
+.citation {
+    padding: 20px 28px;
+    color: var(--deep);
+    font-size: 1.1rem;
+    text-align: center;
+    background: var(--lavande);
+    border-left: 4px solid var(--p);
+    border-radius: 0 24px 24px 0;
+}
+
+/* Le conteneur défile sur petit écran au lieu de déformer la page */
+.tableau {
+    overflow-x: auto;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #fff;
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+}
+
+table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+}
+
+caption {
+    padding: 20px;
+    color: var(--deep);
+    font: 700 1.3rem Outfit, system-ui, sans-serif;
+}
+
+th {
+    padding: 14px 18px;
+    color: #fff;
+    text-align: left;
+    background: linear-gradient(135deg, var(--deep), #2a2f7a);
+}
+
+th b {
+    color: inherit;
+}
+
+td {
+    padding: 14px 18px;
+    border-top: 1px solid var(--ligne);
+}
+
+td:first-child {
+    color: var(--deep);
+    font-weight: bold;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--lavande);
+}
+
+tbody tr {
+    transition: background 0.3s;
+}
+
+tbody tr:hover {
+    background: #e4e0ff;
+}
+
+
+/* =====================================================
+   7. VIDÉO
+===================================================== */
+
+aside {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: clamp(1.4rem, 3vw, 2.4rem);
+    background: linear-gradient(135deg, var(--deep), #2a2f7a 70%, var(--p));
+    border-radius: 36px;
+    box-shadow: var(--shadow);
+}
+
+aside h2 {
+    align-self: stretch;
+    color: #fff;
+}
+
+aside h2::after {
+    background: linear-gradient(90deg, var(--p2), var(--acc));
+}
+
+iframe {
+    display: block;
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 24px;
+}
+
+
+/* =====================================================
+   8. FOOTER
+===================================================== */
+
+footer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 32px;
+    padding: 3.5rem max(1.5rem, calc((100% - var(--largeur)) / 2)) 2.5rem;
+    color: #cfd6ff;
+    background: linear-gradient(160deg, var(--deep), #232873);
+    border-radius: 56px 56px 0 0;
+}
+
+.footer-bloc {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+footer h3 {
+    margin-bottom: 4px;
+    color: #fff;
+}
+
+footer ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+}
+
+/* Lien : soulignement qui se dessine au survol (comme sur l'accueil) */
+footer a {
+    width: fit-content;
+    color: #fff;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    background: linear-gradient(var(--acc), var(--acc)) 0 100% / 0 2px no-repeat;
+    transition: background-size 0.4s var(--e);
+}
+
+footer a:hover {
+    color: #fff;
+    background-size: 100% 2px;
+}
+
+
+/* =====================================================
+   9. ANIMATIONS ET ACCESSIBILITÉ
+===================================================== */
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Apparition douce des blocs au défilement (sans JavaScript).
+   Les navigateurs qui ne connaissent pas "animation-timeline" affichent tout normalement. */
+@keyframes revele {
+    from {
+        opacity: 0;
+        translate: 0 36px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    main article,
+    main .bloc,
+    main .tableau,
+    main .citation,
+    main aside,
+    .cartes > li,
+    .tuiles > li {
+        animation: revele linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+    }
+}
+
+::selection {
+    color: #fff;
+    background: var(--p);
+}
+
+:focus-visible {
+    outline: 3px solid var(--acc);
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+/* Respecte le réglage "réduire les animations" du système */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* =====================================================
+   10. RESPONSIVE DESIGN
+   (la plupart des grilles s'adaptent seules avec auto-fit)
+===================================================== */
+
+@media screen and (max-width: 800px) {
+    header {
+        border-radius: 32px;
+    }
+
+    nav {
+        position: static;
+        align-self: stretch;
+        margin-inline: 12px;
+        border-radius: 28px;
+    }
+
+    nav ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    nav a {
+        padding: 10px 8px;
+        line-height: 1.35;
+        text-align: center;
+    }
+
+    main {
+        padding-block: 2rem 3rem;
+    }
+
+    .cartes--lignes > li {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    .cartes--lignes > li > img,
+    .cartes--lignes > li > h3,
+    .cartes--lignes > li > ul {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .cartes--lignes > li > h3 {
+        order: -1;
+    }
+
+    :is(.sous-lignes, .cartes--lignes > li > ul:has(> li > img)) > li {
+        grid-template-columns: 1fr;
+    }
+
+    :is(.sous-lignes, .cartes--lignes > li > ul:has(> li > img)) > li > img {
+        grid-row: auto;
+    }
+
+    :is(.sous-lignes, .cartes--lignes > li > ul:has(> li > img)) > li > :not(img) {
+        grid-column: 1;
+    }
+
+    .cartes--lignes > li > ul:has(> img) {
+        grid-template-columns: 1fr;
+    }
+
+    .cartes--lignes > li > ul > img,
+    .cartes--lignes > li > ul:has(> img) > li {
+        grid-column: 1;
+    }
+
+    /* Petites images : jamais plus larges que 300 px, même sur téléphone */
+    .cartes--lignes ul > img,
+    .cartes--lignes ul > li > img {
+        max-width: 300px;
+    }
+
+    footer {
+        border-radius: 36px 36px 0 0;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    dl {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    dd {
+        margin-bottom: 12px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    body {
+        font-size: 0.95rem;
+    }
+
+    .cartes > li {
+        padding: 18px;
+    }
+}
